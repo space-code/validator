@@ -39,11 +39,10 @@ public struct Base64ValidationRule: IValidationRule {
 
         let cleanedInput = input.replacingOccurrences(of: "\\s", with: "", options: .regularExpression)
 
-        guard !cleanedInput.isEmpty else { return false }
-
-        guard cleanedInput.count.isMultiple(of: 4) else { return false }
-
-        guard Data(base64Encoded: cleanedInput) != nil else { return false }
+        guard !cleanedInput.isEmpty,
+              cleanedInput.count.isMultiple(of: 4),
+              Data(base64Encoded: cleanedInput) != nil
+        else { return false }
 
         let base64Pattern = "^[A-Za-z0-9+/]*={0,2}$"
         let predicate = NSPredicate(format: "SELF MATCHES %@", base64Pattern)
