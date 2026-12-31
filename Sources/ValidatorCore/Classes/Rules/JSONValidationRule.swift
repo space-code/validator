@@ -35,8 +35,7 @@ public struct JSONValidationRule: IValidationRule {
     // MARK: IValidationRule
 
     public func validate(input: String) -> Bool {
-        guard !input.isEmpty else { return false }
-        guard let data = input.data(using: .utf8) else { return false }
+        guard !input.isEmpty, let data = input.data(using: .utf8) else { return false }
 
         do {
             _ = try JSONSerialization.jsonObject(with: data, options: [])

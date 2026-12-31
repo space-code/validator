@@ -57,9 +57,9 @@ public struct CreditCardValidationRule: IValidationRule {
     public func validate(input: String) -> Bool {
         let sanitized = input.replacingOccurrences(of: " ", with: "")
 
-        guard sanitized.allSatisfy(\.isNumber) else { return false }
-
-        guard types.contains(where: { matches(cardNumber: sanitized, type: $0) }) else { return false }
+        guard sanitized.allSatisfy(\.isNumber),
+              types.contains(where: { matches(cardNumber: sanitized, type: $0) })
+        else { return false }
 
         return isValidLuhn(sanitized)
     }
