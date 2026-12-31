@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Documented by [@ns-vasilev](https://github.com/ns-vasilev) in Pull Request [#117](https://github.com/space-code/validator/pull/117).
 
 ### Miscellaneous Tasks
+- Update runners
+  - Contributed by [@ns-vasilev](https://github.com/ns-vasilev) in Pull Request [#195](https://github.com/space-code/validator/pull/195).
 - Update simulator version in CI
   - Contributed by [@ns-vasilev](https://github.com/ns-vasilev) in Pull Request [#155](https://github.com/space-code/validator/pull/155).
 - Update `ci.yml`
